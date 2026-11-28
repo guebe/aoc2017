@@ -1,9 +1,27 @@
+(import (srfi 1))
 
-(define (checksum-line L)
+(define (checksum-part-1 L)
+  (apply + (map checksum-line-part-1 L)))
+
+(define (checksum-line-part-1 L)
   (- (apply max L) (apply min L)))
 
-(define (checksum L)
-  (apply + (map checksum-line L)))
+(define (checksum-part-2 L)
+  (apply + (map checksum-line-part-2 L)))
+
+(define (checksum-line-part-2 L)
+  (and (pair? L)
+       (or (any (lambda (x) (exact-quotient-both x (car L))) (cdr L))
+           (checksum-line-part-2 (cdr L)))))
+
+(define (exact-quotient-both a b)
+  (or (exact-quotient a b)
+      (exact-quotient b a)))
+
+(define (exact-quotient a b)
+  (and (not (zero? b))
+       (= (remainder a b) 0)
+       (quotient a b)))
 
 (define input '(
 (116	1259	1045	679	1334	157	277	1217	218	641	1089	136	247	1195	239	834)
@@ -23,5 +41,7 @@
 (2432	4030	3397	4032	3952	2727	157	3284	3450	3229	4169	3471	4255	155	127	186)
 (919	615	335	816	138	97	881	790	855	89	451	789	423	108	95	116)
 ))
-(display (checksum input))
+(display (checksum-part-1 input))
+(newline)
+(display (checksum-part-2 input))
 (newline)

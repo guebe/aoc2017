@@ -12,11 +12,12 @@
     (map + banks r-lst-shuf)))
 
 (define (distribute banks)
-  (define (loop banks cycle seen)
+  (define (loop banks seen)
     (if (member banks seen)
-        cycle
-        (loop (distribute-once banks) (+ cycle 1) (cons banks seen))))
-  (loop banks 0 '()))
+        (cons (length seen)
+              (+ (list-index (lambda (x) (equal? x banks)) seen) 1))
+        (loop (distribute-once banks) (cons banks seen))))
+  (loop banks '()))
 
 (display (distribute '(0 2 7 0)))
 (newline)

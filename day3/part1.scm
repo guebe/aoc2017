@@ -36,6 +36,32 @@
         (y (cdr x.y)))
     (+ (abs x) (abs y))))
 
+(define (all-dirs x.y)
+  (let ((x (car x.y))
+        (y (cdr x.y)))
+    (list (cons (+ x 1) y)
+          (cons (+ x 1) (+ y 1))
+          (cons (+ x 1) (- y 1))
+          (cons x (+ y 1))
+          (cons x (- y 1))
+          (cons (- x 1) y)
+          (cons (- x 1) (+ y 1))
+          (cons (- x 1) (- y 1)))))
+
+(define (make-value-lookup grid)
+  (lambda (x.y)
+    (let ((entry (assoc x.y grid)))
+      (if entry (cdr entry) 0))))
+
+(define (part-2 limit)
+  (define (loop n grid)
+    (let* ((x.y (n->x.y n))
+           (sum (apply + (map (make-value-lookup grid) (all-dirs x.y)))))
+      (if (> sum limit)
+          sum
+          (loop (+ n 1) (cons (cons x.y sum) grid)))))
+  (loop 2 (list (cons (cons 0 0) 1))))
+
 (display (map n->dimension '(1 2 9 10 25 26 49 50 81 82)))
 (newline)
 (display (map dimension->n '(0 1 2 3 4 5)))
@@ -56,4 +82,5 @@
 (newline)
 (display (manhattan-distance (n->x.y 347991)))
 (newline)
-
+(display (part-2 347991))
+(newline)

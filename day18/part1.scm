@@ -58,9 +58,6 @@
                (or (exec (vector-ref prog pos))
                    (loop))))))))
 
-(include "example_part1.scm")
-(display (cpu-instr program (make-vector 26 0) #t))
-(newline)
 (include "input.scm")
 (display (cpu-instr program (make-vector 26 0) #f))
 (newline)

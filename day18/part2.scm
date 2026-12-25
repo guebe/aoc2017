@@ -46,7 +46,6 @@
 	  cnt
           (schedule result0 result1 (+ cnt (length (cadddr result1)))))))
 
-;(include "example_part2.scm")
 (include "input.scm")
 (display (schedule (list 0 '((p . 0)) '() '())
 	           (list 0 '((p . 1)) '() '())
